@@ -1,5 +1,7 @@
 # سماء | Samaa Weather
 
+**Live Demo:** [https://harchaoui959-lang.github.io/samaa-weather/](https://harchaoui959-lang.github.io/samaa-weather/)
+
 A modern, responsive **React** weather application crafted for portfolio presentation. It delivers real-time forecasts, interactive hourly visualizations, air quality monitoring, and dynamic atmospheric themes that automatically shift based on live weather conditions and day/twilight/night time — with zero API keys required.
 
 ## Highlights & Features
