@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { AlertCircle, X } from 'lucide-react';
+import { AlertCircle, WifiOff, X } from 'lucide-react';
 import { translations } from './i18n/translations';
 import {
   DEFAULT_CITIES,
@@ -15,6 +15,7 @@ import {
   formatHour,
 } from './utils/weatherThemes';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { usePwaInstall } from './hooks/usePwaInstall';
 import WeatherBackdrop from './components/WeatherBackdrop';
 import SearchBar from './components/SearchBar';
 import SavedCities from './components/SavedCities';
@@ -36,8 +37,28 @@ export default function App() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [notice, setNotice] = useState(null);
+  const [isOnline, setIsOnline] = useState(
+    typeof navigator !== 'undefined' ? navigator.onLine : true
+  );
+
+  const { canInstall, isIosHint, promptInstall } = usePwaInstall();
 
   const t = translations[lang] || translations.ar;
+
+  useEffect(() => {
+    function handleOnline() {
+      setIsOnline(true);
+    }
+    function handleOffline() {
+      setIsOnline(false);
+    }
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   // Keep HTML dir, lang, and title synced with active language & city
   useEffect(() => {
@@ -183,6 +204,14 @@ export default function App() {
     );
   }
 
+  async function handleInstallApp() {
+    if (canInstall) {
+      await promptInstall();
+    } else if (isIosHint) {
+      setNotice({ type: 'info', text: t.iosInstallDesc });
+    }
+  }
+
   return (
     <div className="app-root" data-theme={theme}>
       <WeatherBackdrop effect={effect} />
@@ -199,7 +228,18 @@ export default function App() {
           isLocating={isLocating}
           onRefresh={() => loadCityWeather(activeCity, { silent: true })}
           isRefreshing={isRefreshing}
+          canInstall={canInstall || isIosHint}
+          onInstall={handleInstallApp}
         />
+
+        {!isOnline && (
+          <div className="status-banner warning" role="status">
+            <div className="status-banner-content">
+              <WifiOff size={17} />
+              <span>{t.offlineBanner}</span>
+            </div>
+          </div>
+        )}
 
         {notice && (
           <div className={`status-banner ${notice.type}`} role="status">

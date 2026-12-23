@@ -20,6 +20,7 @@ A modern, responsive **React** weather application crafted for portfolio present
   - One-click browser geolocation with reverse geocoding.
   - Saved favorite cities persisted in `localStorage` with live mini weather previews.
 - **Bilingual RTL/LTR & Units**: Instant switching between **Arabic (RTL)** and **English (LTR)**, plus **°C / km/h** and **°F / mph**.
+- **Installable PWA & Offline Support**: Full Web App Manifest (`standalone` mode, custom maskable icons, iOS home-screen meta tags), Workbox service worker caching the app shell and latest Open-Meteo API responses (`NetworkFirst`), and a native install prompt button (`beforeinstallprompt` + iOS Safari tip).
 
 ## Tech Stack
 

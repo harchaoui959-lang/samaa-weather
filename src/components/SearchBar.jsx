@@ -7,6 +7,7 @@ import {
   MapPin,
   CloudSun,
   Loader2,
+  Download,
 } from 'lucide-react';
 import { searchCities } from '../services/weatherApi';
 
@@ -21,6 +22,8 @@ export default function SearchBar({
   isLocating,
   onRefresh,
   isRefreshing,
+  canInstall,
+  onInstall,
 }) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
@@ -221,6 +224,19 @@ export default function SearchBar({
         >
           {lang === 'ar' ? 'EN' : 'ع'}
         </button>
+
+        {canInstall && (
+          <button
+            id="install-app-btn"
+            type="button"
+            className="control-pill control-install"
+            onClick={onInstall}
+            title={t.installAppTitle}
+          >
+            <Download size={15} />
+            <span className="hide-mobile">{t.installApp}</span>
+          </button>
+        )}
 
         <button
           id="refresh-weather-btn"

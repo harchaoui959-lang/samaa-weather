@@ -391,7 +391,7 @@ html[dir='rtl'] .sky-backdrop::before {
   z-index: 1;
   max-width: 1220px;
   margin: 0 auto;
-  padding: 20px 20px 44px;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(44px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px));
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -630,6 +630,17 @@ html[dir='rtl'] .sky-backdrop::before {
   justify-content: center;
 }
 
+.control-install {
+  background: rgba(255, 209, 102, 0.22);
+  border-color: rgba(255, 209, 102, 0.48);
+  color: #fff3c4;
+}
+
+.control-install:hover {
+  background: rgba(255, 209, 102, 0.34);
+  border-color: rgba(255, 209, 102, 0.65);
+}
+
 .segmented-toggle {
   height: 40px;
   padding: 3px;
@@ -676,6 +687,10 @@ html[dir='rtl'] .sky-backdrop::before {
 
 .status-banner.warning {
   border-color: rgba(251, 191, 36, 0.42);
+}
+
+.status-banner.info {
+  border-color: rgba(125, 211, 252, 0.42);
 }
 
 .status-banner-content {

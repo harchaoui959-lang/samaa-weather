@@ -118,6 +118,10 @@ export const translations = {
     now: 'الآن',
     footerNote: 'بيانات حية من Open-Meteo',
     demoModeBanner: 'تعذّر الاتصال المباشر بالخادم — يتم عرض بيانات تجريبية.',
+    offlineBanner: 'أنت غير متصل بالإنترنت — يتم عرض آخر توقعات محفوظة.',
+    installApp: 'تثبيت',
+    installAppTitle: 'تثبيت تطبيق سماء على جهازك',
+    iosInstallDesc: 'لتثبيت التطبيق على iPhone: اضغط على زر المشاركة في Safari ثم اختر "إضافة إلى الشاشة الرئيسية".',
     localTime: 'التوقيت المحلي',
     themeLabel: {
       'clear-day': 'نهار صافٍ',
@@ -251,6 +255,10 @@ export const translations = {
     now: 'Now',
     footerNote: 'Live data by Open-Meteo',
     demoModeBanner: 'Live API unreachable — displaying sample weather data.',
+    offlineBanner: 'You are offline — showing your latest cached forecast.',
+    installApp: 'Install',
+    installAppTitle: 'Install Samaa Weather on your device',
+    iosInstallDesc: 'To install on iPhone: tap the Share icon in Safari, then select "Add to Home Screen".',
     localTime: 'Local time',
     themeLabel: {
       'clear-day': 'Clear Day',
